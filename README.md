@@ -17,7 +17,6 @@ A comprehensive inventory management system built in C for managing store items 
 - [Data Format](#-data-format)
 - [Program Flow](#-program-flow)
 - [Screenshots](#-screenshots)
-- [Contributing](#-contributing)
 - [Credits](#-credits)
 
 ---
@@ -247,7 +246,6 @@ flowchart TD
     style Menu fill:#BA8E23
 ```
 
-For the complete detailed flowchart, see [FLOWCHART.md](FLOWCHART.md)
 
 ---
 
@@ -284,68 +282,25 @@ For the complete detailed flowchart, see [FLOWCHART.md](FLOWCHART.md)
 
 ---
 
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-### Coding Standards
-- Use consistent indentation (4 spaces)
-- Add comments for complex logic
-- Follow existing naming conventions
-- Test all changes before submitting
-
----
-
 ## 👥 Credits
 
 **CODE MONKEYS (Group 3)**
 
-Developed as a final project for [Your Course Name]
+Developed as a final project for Computer Programming 1 
 
 ### Team Members
-- [Team Member 1] - Lead Developer
-- [Team Member 2] - Database Design
-- [Team Member 3] - UI/UX Design
-- [Team Member 4] - Testing & Documentation
+- John Paul Jacobo - Lead Developer
+- Rich Sebastian Reyes - Co Developer
+- Charles Tabing - Data collector
+- Ross Jeric Ebuenga - Testing & Documentation
+- Jairus Gaza - Testing & Documentation
+- Ian Rhain Payumo - Testing & Documentation
 
 ### Acknowledgments
-- Instructor: [Instructor Name]
-- Institution: [Your Institution]
-- Course: [Course Code/Name]
+- Instructor: Ms. Hazel Espinorio
+- Institution: Gordon College
+- Course: BSIT 1-B
 - Academic Year: 2025
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 📞 Contact
-
-For questions or support, please contact:
-- Email: your.email@example.com
-- GitHub: [@yourusername](https://github.com/yourusername)
-
----
-
-## 🔮 Future Enhancements
-
-- [ ] Add database integration (SQLite)
-- [ ] Implement category-based filtering
-- [ ] Add sales/transaction tracking
-- [ ] Generate PDF/Excel reports
-- [ ] Multi-user support with authentication
-- [ ] Web-based interface
-- [ ] Barcode scanning support
-- [ ] Real-time inventory alerts
 
 ---
 

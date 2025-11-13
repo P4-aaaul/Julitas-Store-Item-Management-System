@@ -2,7 +2,9 @@ void addItem() {
     int i;
     
     //printf("\n--- ADD NEW ITEM ---\n");
-    printf("\n\t\t\tADD NEW ITEM\n");
+    printf("\t===========================================================\n");
+    printf("\n\t\t\t=== ADD NEW ITEM ===\n");
+    printf("\t===========================================================\n");
     printf("------------------------------------------------------------------\n\n");
     
     if (totalItems >= MAX_ITEMS) {

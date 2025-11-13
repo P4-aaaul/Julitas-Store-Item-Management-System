@@ -2,7 +2,9 @@ void checkLowStock() {
     int i;
     int count = 0;
     
-    printf("\n\t\t\t--- LOW STOCK ALERT ---\n");
+    printf("\t===========================================================\n");
+    printf("\n\t\t\t=== LOW STOCK ALERT ===\n");
+    printf("\t===========================================================\n");
     printf("\nItems with less than 5 units:\n\n");
     
     printf("--------------------------------------------------------------------------\n");

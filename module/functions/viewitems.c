@@ -1,7 +1,9 @@
 void viewItems() {
     int i;
     
-    printf("\n\t\t\t--- INVENTORY LIST ---\n");
+    printf("\t===========================================================\n");
+    printf("\n\t\t\t=== INVENTORY LIST ===\n");
+    printf("\t===========================================================\n");
     
     if (totalItems == 0) {
         printf("No items in inventory.\n");

@@ -4,7 +4,9 @@ void archiveItem() {
     int found = 0;
     char confirm;
     
-    printf("\n--- ARCHIVE ITEM ---\n");
+    printf("\t===========================================================\n");
+    printf("\n\t\t\t=== ARCHIVE ITEM ===\n");
+    printf("\t===========================================================\n");
     printf("Enter item ID to archive: ");
     scanf("%d", &id);
     
@@ -22,11 +24,9 @@ void archiveItem() {
             scanf(" %c", &confirm);
             
             if (confirm == 'y' || confirm == 'Y') {
-                // Add to archive array
                 archivedItems[totalArchived] = items[i];
                 totalArchived++;
                 
-                // Remove from active inventory
                 for (j = i; j < totalItems - 1; j++) {
                     items[j] = items[j + 1];
                 }
@@ -34,7 +34,6 @@ void archiveItem() {
                 
                 printf("\nItem archived successfully!\n");
                 
-                // Save both files
                 saveToFile();
                 saveArchive();
                 
@@ -74,7 +73,6 @@ void recoverItem() {
         return;
     }
     
-    // Display archived items
     printf("\nArchived Items:\n");
     printf("--------------------------------------------------------------------------\n");
     printf("|%-5s | %-20s | %-15s | %-10s | %-10s|\n", "ID", "Name", "Category", "Quantity", "Price");
@@ -93,7 +91,6 @@ void recoverItem() {
     printf("\nEnter item ID to recover: ");
     scanf("%d", &id);
     
-    // Check if inventory has space
     if (totalItems >= MAX_ITEMS) {
         printf("\nError: Active inventory is full! Cannot recover item.\n");
         printf("Please archive some items first.\n");
@@ -103,7 +100,6 @@ void recoverItem() {
         return;
     }
     
-    // Find item in archive
     for (i = 0; i < totalArchived; i++) {
         if (archivedItems[i].id == id) {
             found = 1;
@@ -114,11 +110,9 @@ void recoverItem() {
             printf("Quantity: %d\n", archivedItems[i].quantity);
             printf("Price: %.2f\n", archivedItems[i].price);
             
-            // Move to active inventory
             items[totalItems] = archivedItems[i];
             totalItems++;
             
-            // Remove from archive
             for (j = i; j < totalArchived - 1; j++) {
                 archivedItems[j] = archivedItems[j + 1];
             }
@@ -126,7 +120,6 @@ void recoverItem() {
             
             printf("\nItem recovered successfully!\n");
             
-            // Save both files
             saveToFile();
             saveArchive();
             

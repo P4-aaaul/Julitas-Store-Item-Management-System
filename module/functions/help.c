@@ -1,5 +1,7 @@
 void showHelp() {
-    printf("\n\t\t\t--- HELP INFORMATION ---\n");
+    printf("\t===========================================================\n");
+    printf("\n\t\t\t=== HELP INFORMATION ===\n");
+    printf("\t===========================================================\n");
     
     // here you can add more detailed help information
     

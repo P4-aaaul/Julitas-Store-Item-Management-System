@@ -3,7 +3,9 @@ void searchItem() {
     int i;
     int found = 0;
     
-    printf("\n--- SEARCH ITEM ---\n");
+    printf("\t===========================================================\n");
+    printf("\n\t\t\t=== SEARCH ITEM ===\n");
+    printf("\t===========================================================\n");
     printf("Enter item name to search: ");
     scanf(" %[^\n]", searchName);
     
