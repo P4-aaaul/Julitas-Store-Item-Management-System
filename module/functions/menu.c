@@ -57,7 +57,7 @@ void showMenu()
             checkLowStock();
             break;
         case 8:
-            //showHelp();
+            showHelp();
             break;
         default:
             printf("\nInvalid choice! Please try again.\n");

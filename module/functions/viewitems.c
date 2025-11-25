@@ -2,7 +2,7 @@ void viewItems() {
     int i;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== INVENTORY LIST ===\n");
+    printf("\t|                    INVENTORY LIST                       |\n");
     printf("\t===========================================================\n");
     
     if (totalItems == 0) {

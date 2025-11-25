@@ -5,7 +5,7 @@ void updateItem() {
     int choice;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== UPDATE ITEM ===\n");
+    printf("\t|                     UPDATE ITEM                         |\n");
     printf("\t===========================================================\n");
     printf("Enter item ID to update: ");
     scanf("%d", &id);

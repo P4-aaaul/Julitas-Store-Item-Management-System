@@ -13,6 +13,7 @@ struct Item archivedItems[MAX_ITEMS];
 int totalArchived = 0;
 
 void showMenu();
+void showHelp();
 void addItem();
 void viewItems();
 void searchItem();

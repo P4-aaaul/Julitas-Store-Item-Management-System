@@ -5,7 +5,7 @@ void deleteItem() {
     char confirm;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== DELETE ITEM ===\n");
+    printf("\t|                     DELETE ITEM                         |\n");
     printf("\t===========================================================\n");
     printf("Enter item ID to delete: ");
     scanf("%d", &id);

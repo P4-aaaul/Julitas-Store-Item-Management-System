@@ -5,7 +5,7 @@ void archiveItem() {
     char confirm;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== ARCHIVE ITEM ===\n");
+    printf("\t|                    ARCHIVE ITEM                         |\n");
     printf("\t===========================================================\n");
     printf("Enter item ID to archive: ");
     scanf("%d", &id);
