@@ -1,8 +1,39 @@
-1|Coca Cola|Beverages|20|20.00
-2|Lucky Me|Noodles|15|12.50
-3|Piattos|Snacks|10|15.00
-4|Century Tuna|Canned Goods|4|35.00
-5|Royal|Beverages|25|20.00
-6|Ding Dong|Snacks|2|25.00
-7|test|test|230|0.00
-8|Mobby|Snacks|67|10.00
+1|Magic Sarap|Condiments|15|6.00
+2|Ajinomoto Seasoning|Condiments|8|20.00
+3|Mama Sita's Mixes|Condiments|3|45.00
+4|Ariel Power Liquid |Cleaning|10|15.00
+5|Downy Passion|Cleaning|14|10.00
+6|Downy Mystique|Cleaning|9|10.00
+7|Downy Garden Bloom|Cleaning|7|8.00
+8|Surf Detergent Powder|Cleaning|15|16.00
+9|Wings Detergent Powder|Cleaning|6|8.00
+10|Del Fabric Softener|Cleaning|11|8.00
+11|Joy Dishwashing Liquid|Cleaning|13|9.00
+12|Kopiko Brown|Beverages|10|18.00
+13|Kopiko Blanca|Beverages|8|18.00
+14|Kopiko Strong|Beverages|5|18.00
+15|Great Taste Creamy White|Beverages|12|17.00
+16|Great Taste Brown|Beverages|7|17.00
+17|Nescafe Original|Beverages|9|16.00
+18|Energen|Beverages|6|15.00
+19|Milo|Beverages|5|12.00
+20|Bear Brand Powdered Milk|Beverages|4|15.00
+21|Pancit Canton Calamansi|Goods|4|22.00
+22|Pancit Canton Chilimansi|Goods|7|22.00
+23|Century Tuna|Goods|6|55.00
+24|Stick-O Wafer Sticks|Snacks|2|220.00
+25|SkyFlakes Crackers|Snacks|3|10.00
+26|Monde Special Mamon Chocolate|Snacks|12|28.00
+27|Hansel Crackers|Snacks|7|10.00
+28|Fudgee Barr Dark Chocolate|Snacks|9|14.00
+29|Toasted Bread|Snacks|12|45.00
+30|Cal Cheese Wafer|Snacks|1|65.00
+31|Marlboro Red|Tobacco|15|12.00
+32|Fortune|Tobacco|14|9.00
+33|Mighty Green/Red|Tobacco|8|9.00
+34|Winston Red|Tobacco|6|11.00
+35|Eggs|Frozen|32|12.00
+36|Sting Energy Drink|Drinks|24|25.00
+37|Mountain Dew|Drinks|26|40.00
+38|Coca-Cola|Drinks|14|35.00
+
