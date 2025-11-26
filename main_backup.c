@@ -169,8 +169,9 @@ void loadArchive() {
 void addItem() {
     int i;
     
+    //printf("\n--- ADD NEW ITEM ---\n");
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== ADD NEW ITEM ===\n");
+    printf("\t|                    ADD NEW ITEM                         |\n");
     printf("\t===========================================================\n");
     printf("------------------------------------------------------------------\n\n");
     
@@ -219,6 +220,7 @@ void addItem() {
     printf("\nItem added successfully!\n");
     printf("------------------------------------------------------------------\n\n");
     
+    // Auto-save to file
     saveToFile();
     showMenu();
     
@@ -235,7 +237,7 @@ void viewItems() {
     int i;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== INVENTORY LIST ===\n");
+    printf("\t|                    INVENTORY LIST                       |\n");
     printf("\t===========================================================\n");
     
     if (totalItems == 0) {
@@ -243,12 +245,12 @@ void viewItems() {
         return;
     }
 
-    printf("--------------------------------------------------------------------------");
-    printf("\n|%-5s | %-20s | %-15s | %-10s | %-10s|\n", "ID", "Name", "Category", "Quantity", "Price");
-    printf("--------------------------------------------------------------------------\n");
+    printf("--------------------------------------------------------------------------------------------------\n");
+    printf("|%-5s | %-35s | %-20s | %-10s | %-10s\t |\n", "ID", "Name", "Category", "Quantity", "Price");
+    printf("--------------------------------------------------------------------------------------------------\n");
     
     for (i = 0; i < totalItems; i++) {
-        printf("|%-5d | %-20s | %-15s | %-10d | P%-9.2f|", 
+        printf("|%-5d | %-35s | %-20s | %-10d | P%-9.2f\t |", 
                items[i].id,
                items[i].name,
                items[i].category,
@@ -259,7 +261,7 @@ void viewItems() {
             printf(" *LOW*");
         }
         printf("\n");
-        printf("--------------------------------------------------------------------------\n");
+        printf("--------------------------------------------------------------------------------------------------\n");
     }
     printf("\nTotal items: %d\n", totalItems);
     printf("\n\nPress Enter to return to menu...");
@@ -277,7 +279,7 @@ void searchItem() {
     int found = 0;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== SEARCH ITEM ===\n");
+    printf("\t|                     SEARCH ITEM                         |\n");
     printf("\t===========================================================\n");
     printf("Enter item name to search: ");
     scanf(" %[^\n]", searchName);
@@ -319,7 +321,7 @@ void updateItem() {
     int choice;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== UPDATE ITEM ===\n");
+    printf("\t|                     UPDATE ITEM                         |\n");
     printf("\t===========================================================\n");
     printf("Enter item ID to update: ");
     scanf("%d", &id);
@@ -381,7 +383,7 @@ void deleteItem() {
     char confirm;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== DELETE ITEM ===\n");
+    printf("\t|                     DELETE ITEM                         |\n");
     printf("\t===========================================================\n");
     printf("Enter item ID to delete: ");
     scanf("%d", &id);
@@ -436,7 +438,7 @@ void archiveItem() {
     char confirm;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== ARCHIVE ITEM ===\n");
+    printf("\t|                    ARCHIVE ITEM                         |\n");
     printf("\t===========================================================\n");
     printf("Enter item ID to archive: ");
     scanf("%d", &id);
@@ -541,15 +543,31 @@ void recoverItem() {
             printf("Quantity: %d\n", archivedItems[i].quantity);
             printf("Price: %.2f\n", archivedItems[i].price);
             
-            items[totalItems] = archivedItems[i];
+            // Find correct position to keep ID based on ID
+            int insertPos = totalItems;
+            for (j = 0; j < totalItems; j++) {
+                if (items[j].id > archivedItems[i].id) {
+                    insertPos = j;
+                    break;
+                }
+            }
+            
+            // Shift items to make space for recovered item
+            for (j = totalItems; j > insertPos; j--) {
+                items[j] = items[j - 1];
+            }
+            
+            // Insert recovered item in correct position
+            items[insertPos] = archivedItems[i];
             totalItems++;
             
+            // Remove from archive
             for (j = i; j < totalArchived - 1; j++) {
                 archivedItems[j] = archivedItems[j + 1];
             }
             totalArchived--;
             
-            printf("\nItem recovered successfully!\n");
+            printf("\nItem recovered successfully and sorted by ID!\n");
             
             saveToFile();
             saveArchive();
@@ -578,7 +596,7 @@ void checkLowStock() {
     int count = 0;
     
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== LOW STOCK ALERT ===\n");
+    printf("\t|                     LOW STOCK ALERT                     |\n");
     printf("\t===========================================================\n");
     printf("\nItems with less than 5 units:\n\n");
     
@@ -618,10 +636,61 @@ void checkLowStock() {
 
 void showHelp() {
     printf("\t===========================================================\n");
-    printf("\n\t\t\t=== HELP INFORMATION ===\n");
+    printf("\t|                    HELP INFORMATION                     |\n");
     printf("\t===========================================================\n");
     
-    // here you can add more detailed help information
+    printf("\n  WELCOME TO JULITA'S STORE INVENTORY MANAGEMENT SYSTEM\n");
+    printf("  ======================================================\n\n");
+    
+    printf("  This system helps you manage your store inventory efficiently.\n");
+    printf("  Below is a guide to help you navigate through the features:\n\n");
+    
+    printf("  1. ADD ITEM\n");
+    printf("     - Use this to add new products to your inventory\n");
+    printf("     - You'll need to provide: Name, Category, Quantity, and Price\n");
+    printf("     - The system automatically generates a sorted Item ID for each product\n\n");
+    
+    printf("  2. VIEW ITEMS\n");
+    printf("     - Displays all items currently in your inventory\n");
+    printf("     - Shows a formatted table with all product details\n");
+    printf("     - Great for getting an overview of your stock\n\n");
+    
+    printf("  3. UPDATE ITEM\n");
+    printf("     - Modify existing item information\n");
+    printf("     - You can update name, category, quantity, or price\n");
+    printf("     - Useful for price changes or restocking updates\n\n");
+    
+    printf("  4. DELETE ITEM\n");
+    printf("     - Permanently removes an item from your inventory\n");
+    printf("     - You'll be asked to confirm before deletion\n");
+    printf("     - Use with caution as this action cannot be undone\n\n");
+    
+    printf("  5. SEARCH ITEM\n");
+    printf("     - Quickly find items by ID, name, or category\n");
+    printf("     - Helpful when you have many items in inventory\n");
+    printf("     - Supports partial name matching\n\n");
+    
+    printf("  6. CHECK LOW STOCK\n");
+    printf("     - Identifies items that are running low in quantity\n");
+    printf("     - Helps you know what to reorder\n");
+    printf("     - Keeps your inventory well-stocked\n\n");
+    
+    printf("  7. ARCHIVE ITEM\n");
+    printf("     - Move items to archive instead of deleting them\n");
+    printf("     - Useful for seasonal items or discontinued products\n");
+    printf("     - Archived items can be recovered later if needed\n\n");
+    
+    printf("  8. RECOVER ITEM\n");
+    printf("     - Restore archived items back to active inventory\n");
+    printf("     - Items are automatically sorted by ID when recovered\n");
+    printf("     - View all archived items before choosing which to recover\n\n");
+    
+    printf("  TIPS FOR BEST USE:\n");
+    printf("  - Regularly check low stock to avoid running out of products\n");
+    printf("  - Use archive feature instead of delete to keep historical data\n");
+    printf("  - Keep Item IDs organized and sequential for easier management\n");
+    printf("  - Update quantities promptly after sales or restocking\n");
+    printf("  - Use clear, descriptive names and categories for easy searching\n\n");
     
     printf("\n\nPress Enter to return to menu...");
     getchar();
@@ -705,7 +774,7 @@ void showMenu() {
 // ============================================================================
 
 int main() {    
-    // Auto sync ang data pag open sa program
+    // auto sync ang data pag open sa program
     loadFromFile();
     loadArchive();
     
