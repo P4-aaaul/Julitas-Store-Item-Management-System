@@ -110,15 +110,31 @@ void recoverItem() {
             printf("Quantity: %d\n", archivedItems[i].quantity);
             printf("Price: %.2f\n", archivedItems[i].price);
             
-            items[totalItems] = archivedItems[i];
+            // Find correct position to keep ID based on ID
+            int insertPos = totalItems;
+            for (j = 0; j < totalItems; j++) {
+                if (items[j].id > archivedItems[i].id) {
+                    insertPos = j;
+                    break;
+                }
+            }
+            
+            // Shift items to make space for recovered item
+            for (j = totalItems; j > insertPos; j--) {
+                items[j] = items[j - 1];
+            }
+            
+            // Insert recovered item in correct position
+            items[insertPos] = archivedItems[i];
             totalItems++;
             
+            // Remove from archive
             for (j = i; j < totalArchived - 1; j++) {
                 archivedItems[j] = archivedItems[j + 1];
             }
             totalArchived--;
             
-            printf("\nItem recovered successfully!\n");
+            printf("\nItem recovered successfully and sorted by ID!\n");
             
             saveToFile();
             saveArchive();
