@@ -10,8 +10,6 @@ A comprehensive inventory management system built in C for managing store items 
 
 ## 📋 Table of Contents
 - [Features](#-features)
-- [System Requirements](#-system-requirements)
-- [Installation](#-installation)
 - [Usage](#-usage)
 - [File Structure](#-file-structure)
 - [Data Format](#-data-format)
@@ -39,58 +37,6 @@ A comprehensive inventory management system built in C for managing store items 
 - **Input Validation** - Prevent duplicate entries and invalid data
 - **Capacity Management** - Maximum 50 items in active inventory
 - **Confirmation Prompts** - Require user confirmation for critical operations
-
----
-
-## 💻 System Requirements
-
-- **Compiler**: GCC (TDM-GCC or MinGW recommended for Windows)
-- **C Standard**: C99 or later
-- **Operating System**: Windows, Linux, or macOS
-- **Memory**: Minimal (< 1 MB)
-- **Storage**: ~10 KB for program + data files
-
----
-
-## 🚀 Installation
-
-### Windows (TDM-GCC)
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/item-management-system.git
-   cd "Item Management System (Final Project)"
-   ```
-
-2. **Compile the program**
-   ```bash
-   gcc -Wall -Wextra -g main.c -o output/main.exe
-   ```
-
-3. **Run the program**
-   ```bash
-   cd output
-   main.exe
-   ```
-
-### Linux/macOS
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/item-management-system.git
-   cd "Item Management System (Final Project)"
-   ```
-
-2. **Compile the program**
-   ```bash
-   gcc -Wall -Wextra -g main.c -o output/main
-   ```
-
-3. **Run the program**
-   ```bash
-   cd output
-   ./main
-   ```
 
 ---
 
@@ -309,3 +255,4 @@ Developed as a final project for Computer Programming 1
 ---
 
 *Last Updated: November 13, 2025*
+
